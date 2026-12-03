@@ -232,7 +232,8 @@ class ScheduledFolderWorker @AssistedInject constructor(
             // same-named file scanned in the same millisecond must not
             // collide (the service drops duplicate task ids silently).
             "fwatch_${treeUri.hashCode().toUInt()}_${System.currentTimeMillis()}_${fileName.hashCode().toUInt()}",
-            localPath)
+            localPath,
+            senderName = CallRecordingFilenames.callerFromFileName(fileName))
 
     companion object {
         private const val TAG = "ScheduledFolderWorker"
